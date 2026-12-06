@@ -2084,5 +2084,89 @@ window.CG_IDIOMAS = {
 "Fechar": [
 "Close",
 "Cerrar"
+],
+"Instalando a atualização… O Catalogames vai fechar e abrir de novo sozinho.": [
+"Installing the update… Catalogames will close and reopen by itself.",
+"Instalando la actualización… Catalogames se cerrará y se abrirá de nuevo solo."
+],
+"🎨 Aparência": [
+"🎨 Appearance",
+"🎨 Apariencia"
+],
+"🔍 Capas": [
+"🔍 Covers",
+"🔍 Portadas"
+],
+"📱 Celular e tablet": [
+"📱 Phone and tablet",
+"📱 Celular y tablet"
+],
+"📄 Importar": [
+"📄 Import",
+"📄 Importar"
+],
+"📂 Dados e atualizações": [
+"📂 Data and updates",
+"📂 Datos y actualizaciones"
+],
+"Catalogame antigo": [
+"Old Catalogame",
+"Catalogame antiguo"
+],
+"Traz os jogos e as listas de uma pasta ou backup da versão antiga. Nada do que você já tem é apagado.": [
+"Brings games and lists from a folder or backup of the old version. Nothing you already have is deleted.",
+"Trae los juegos y las listas de una carpeta o copia de seguridad de la versión antigua. No se borra nada de lo que ya tienes."
+],
+"📱 Acesso pelo celular e tablet": [
+"📱 Phone and tablet access",
+"📱 Acceso desde el celular y la tablet"
+],
+"Abra o Catalogames no navegador do celular ou do tablet, com uma tela feita pra eles. O aparelho precisa estar no mesmo Wi-Fi que este PC, e o Catalogames precisa estar aberto aqui.": [
+"Open Catalogames in your phone's or tablet's browser, with a screen made for them. The device needs to be on the same Wi-Fi as this PC, and Catalogames needs to be open here.",
+"Abre Catalogames en el navegador del celular o de la tablet, con una pantalla hecha para ellos. El dispositivo tiene que estar en el mismo Wi-Fi que este PC, y Catalogames tiene que estar abierto aquí."
+],
+"Permitir acesso pelo celular e tablet": [
+"Allow access from phone and tablet",
+"Permitir acceso desde el celular y la tablet"
+],
+"Aponte a câmera do celular pro código ou digite o link no navegador:": [
+"Point your phone's camera at the code or type the link in the browser:",
+"Apunta la cámara del celular al código o escribe el enlace en el navegador:"
+],
+"🔗 Copiar": [
+"🔗 Copy",
+"🔗 Copiar"
+],
+"Se o Windows perguntar, permita o Catalogames nas redes privadas. O que você mudar pelo celular aparece aqui na hora.": [
+"If Windows asks, allow Catalogames on private networks. Whatever you change on your phone shows up here right away.",
+"Si Windows pregunta, permite Catalogames en las redes privadas. Lo que cambies desde el celular aparece aquí al instante."
+],
+"O link tem uma chave só sua: não compartilhe.": [
+"The link has a key that's yours only: don't share it.",
+"El enlace tiene una clave solo tuya: no lo compartas."
+],
+"Não consegui abrir o acesso nesse PC (a porta pode estar em uso). Desligue e ligue de novo.": [
+"Couldn't open access on this PC (the port may be in use). Turn it off and on again.",
+"No pude abrir el acceso en este PC (el puerto puede estar en uso). Apágalo y vuelve a encenderlo."
+],
+"✓ Link copiado": [
+"✓ Link copied",
+"✓ Enlace copiado"
+],
+"3 colunas": [
+"3 columns",
+"3 columnas"
+],
+"2 colunas": [
+"2 columns",
+"2 columnas"
+],
+"Criar lista": [
+"Create list",
+"Crear lista"
+],
+"Buscar jogo…": [
+"Search games…",
+"Buscar juego…"
 ]
 };

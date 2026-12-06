@@ -21,6 +21,8 @@ use tauri::{
 use tauri_plugin_dialog::DialogExt;
 use tauri_plugin_opener::OpenerExt;
 
+mod acesso;
+
 const REPO: &str = "leoblaidd/catalogames"; // onde as versões são publicadas (Releases do GitHub)
 const PONTE: &str = include_str!("ponte.js");
 
@@ -35,6 +37,8 @@ struct Estado {
     fallback: bool,
     config: Mutex<Value>,
     ultimo_asset: Mutex<Option<Asset>>,
+    versao: std::sync::atomic::AtomicU64,       // sobe a cada gravação da biblioteca
+    servidor: Mutex<Option<acesso::Servidor>>,  // acesso pelo celular (quando ligado)
 }
 
 /* ---------- onde ficam os dados ---------- */
@@ -229,25 +233,32 @@ fn save(app: AppHandle, json: String) -> Result<bool, String> {
     let dados = estado(&app).dados.clone();
     fs::create_dir_all(&dados).map_err(|e| e.to_string())?;
     write_atomic(&dados.join("biblioteca.json"), json.as_bytes()).map_err(|e| e.to_string())?;
+    // avisa quem está olhando pelo celular que os dados mudaram
+    estado(&app).versao.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     Ok(true)
 }
 
-#[tauri::command]
-fn cover_write(app: AppHandle, request: Request<'_>) -> Result<String, String> {
-    let name = safe_name(&cabecalho(&request, "x-nome"));
+fn gravar_capa(app: &AppHandle, nome: &str, bytes: &[u8]) -> Result<String, String> {
+    let name = safe_name(nome);
     if name.is_empty() {
         return Err("nome de capa inválido".into());
     }
-    let dir = capas(&app);
+    let dir = capas(app);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    write_atomic(&dir.join(&name), &corpo(&request)).map_err(|e| e.to_string())?;
+    write_atomic(&dir.join(&name), bytes).map_err(|e| e.to_string())?;
     Ok(name)
+}
+fn ler_capa(app: &AppHandle, nome: &str) -> Vec<u8> {
+    let name = safe_name(nome);
+    if name.is_empty() { Vec::new() } else { fs::read(capas(app).join(name)).unwrap_or_default() }
+}
+#[tauri::command]
+fn cover_write(app: AppHandle, request: Request<'_>) -> Result<String, String> {
+    gravar_capa(&app, &cabecalho(&request, "x-nome"), &corpo(&request))
 }
 #[tauri::command(async)]
 fn cover_read(app: AppHandle, name: String) -> Response {
-    let name = safe_name(&name);
-    let b = if name.is_empty() { Vec::new() } else { fs::read(capas(&app).join(name)).unwrap_or_default() };
-    Response::new(b)
+    Response::new(ler_capa(&app, &name))
 }
 #[tauri::command]
 fn cover_remove(app: AppHandle, name: String) {
@@ -270,13 +281,22 @@ fn cover_url(app: AppHandle, name: String) -> Option<String> {
     Some(format!("{base}{}", pct_encode(&f.to_string_lossy())))
 }
 
+fn gravar_config(app: &AppHandle) -> Result<(), String> {
+    let txt = serde_json::to_string_pretty(&*estado(app).config.lock().unwrap()).map_err(|e| e.to_string())?;
+    write_atomic(&estado(app).dados.join("config.json"), txt.as_bytes()).map_err(|e| e.to_string())
+}
 #[tauri::command(async)]
 fn config_set(app: AppHandle, c: Value) -> Result<bool, String> {
-    let c = if c.is_object() { c } else { json!({}) };
-    let txt = serde_json::to_string_pretty(&c).map_err(|e| e.to_string())?;
+    let mut c = if c.is_object() { c } else { json!({}) };
+    // a chave de acesso do celular é guardada pelo Rust: a interface não apaga sem querer
+    if let (Some(o), Some(t)) = (c.as_object_mut(), estado(&app).config.lock().unwrap().get("acessoToken").cloned()) {
+        o.entry("acessoToken").or_insert(t);
+    }
+    let ligar = c.get("acessoCelular").and_then(Value::as_bool).unwrap_or(false);
     *estado(&app).config.lock().unwrap() = c;
     aplicar_tema(&app);
-    write_atomic(&estado(&app).dados.join("config.json"), txt.as_bytes()).map_err(|e| e.to_string())?;
+    gravar_config(&app)?;
+    acesso::conferir(&app, ligar);
     Ok(true)
 }
 
@@ -284,12 +304,15 @@ fn config_set(app: AppHandle, c: Value) -> Result<bool, String> {
 // resposta: "tipo/da-imagem\n" + bytes
 #[tauri::command(async)]
 fn fetch_image(url: String) -> Response {
+    Response::new(baixar_imagem(&url))
+}
+fn baixar_imagem(url: &str) -> Vec<u8> {
     let baixar = || -> Option<Vec<u8>> {
         let min = url.to_ascii_lowercase();
         if !(min.starts_with("http://") || min.starts_with("https://")) {
             return None;
         }
-        let r = agente().get(&url).call().ok()?;
+        let r = agente().get(url).call().ok()?;
         let tipo = r.header("content-type").unwrap_or("").split(';').next().unwrap_or("").trim().to_string();
         if !tipo.starts_with("image/") {
             return None;
@@ -304,7 +327,7 @@ fn fetch_image(url: String) -> Response {
         out.extend(buf);
         Some(out)
     };
-    Response::new(baixar().unwrap_or_default())
+    baixar().unwrap_or_default()
 }
 
 /* ---------- SteamGridDB (API v2, precisa da chave do usuário) ---------- */
@@ -469,8 +492,13 @@ fn update_install(app: AppHandle) -> Value {
             if std::env::var("CG_TESTE_GITHUB").is_ok() {
                 return json!({ "ok": true, "teste": destino.to_string_lossy() });
             }
-            // abre o instalador e fecha o app pra ele poder atualizar os arquivos
+            // roda o instalador sozinho (sem telas), na mesma pasta onde o app já está,
+            // e fecha o app pra ele poder trocar os arquivos; no fim o instalador abre o app de novo
             let mut cmd = std::process::Command::new(&destino);
+            cmd.arg("/S");
+            if let Some(pasta) = std::env::current_exe().ok().and_then(|e| e.parent().map(Path::to_path_buf)) {
+                cmd.arg(format!("/D={}", pasta.display())); // /D precisa ser o último argumento e sem aspas
+            }
             #[cfg(windows)]
             {
                 use std::os::windows::process::CommandExt;
@@ -628,14 +656,17 @@ fn main() {
     builder
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
-        .manage(Estado { dados, fallback, config: Mutex::new(config), ultimo_asset: Mutex::new(None) })
+        .manage(Estado { dados, fallback, config: Mutex::new(config), ultimo_asset: Mutex::new(None), versao: Default::default(), servidor: Mutex::new(None) })
         .invoke_handler(tauri::generate_handler![
             info, load, save, cover_write, cover_read, cover_remove, cover_url, config_set, fetch_image,
             sgdb_search, sgdb_grids, update_check, update_install, open_external, save_png, show_in_folder,
-            open_data_folder, import_pick
+            open_data_folder, import_pick, acesso::acesso_info
         ])
         .setup(move |app| {
             let h = app.handle().clone();
+            // acesso pelo celular: liga se estava ligado da última vez
+            let ligar = app.state::<Estado>().config.lock().unwrap().get("acessoCelular").and_then(Value::as_bool).unwrap_or(false);
+            acesso::conferir(&h, ligar);
             // as capas são servidas pelo protocolo "asset" do Tauri, só da pasta dados\capas
             let _ = app.asset_protocol_scope().allow_directory(app.state::<Estado>().dados.join("capas"), false);
             let escuro = tema != Some(tauri::Theme::Light);

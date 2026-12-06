@@ -58,6 +58,10 @@
     sgdbSearch:     termo         => invoke('sgdb_search', { termo: String(termo || '') }),
     sgdbGrids:      (id, page, st, tipo) => invoke('sgdb_grids', { gameId: String(id ?? ''), page: Number(page) || 0, estilo: String(st || ''), tipo: String(tipo || '') }),
     importPick:     kind          => invoke('import_pick', { kind: String(kind || '') }),
+    // acesso pelo celular: o celular gravou algo → a tela do PC se atualiza
+    acessoInfo:     () => invoke('acesso_info'),
+    aoMudarDados:   cb => { const ev = T().event; if (ev) ev.listen('dados-mudaram', () => cb()); },
+    aoMudarConfig:  cb => { const ev = T().event; if (ev) ev.listen('config-mudou', e => cb(e.payload)); },
     // janela (o app desenha a própria barra de título)
     janela: (() => {
       const w = () => T().window && T().window.getCurrentWindow ? T().window.getCurrentWindow() : null;

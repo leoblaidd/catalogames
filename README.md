@@ -11,7 +11,7 @@
 
 **Author:** [@leoblaidd](https://github.com/leoblaidd)
 
-Catalogames is a lightweight Windows app (a ~1.4 MB installer, built with Tauri) that organizes the games you've beaten, played or want to play. It works like a shelf of covers: you add each game with a score, platform and year, and build lists and rankings with them. Everything is saved in a folder on your PC, with no account, no cloud and no internet required.
+Catalogames is a lightweight Windows app (a ~1.6 MB installer, built with Tauri) that organizes the games you've beaten, played or want to play. It works like a shelf of covers: you add each game with a score, platform and year, and build lists and rankings with them. Everything is saved in a folder on your PC, with no account, no cloud and no internet required.
 
 > The app is available in **English**, **Portuguese** and **Spanish**, and opens in your Windows language. The names in bold below are the labels you'll see in the English version.
 
@@ -62,7 +62,7 @@ The app has three tabs at the top center: **🎮 Catalog**, **📚 Lists** and *
 - Always with a preview first, and you choose where to save.
 
 ### Updates
-- In Settings, the **Check for updates** (Check for update) button looks for a new version in this repository's Releases. It downloads the installer and opens it on its own. You can also let it check every time the app opens.
+- In Settings, the **Check for updates** button looks for a new version in this repository's Releases. It downloads the new version and installs it on its own, in the same folder where the app already is, then opens Catalogames again. You can also let it check every time the app opens.
 
 ### Lists and rankings
 
@@ -92,6 +92,15 @@ The app has three tabs at the top center: **🎮 Catalog**, **📚 Lists** and *
 - Soft, low **sound effects** (switching tabs, opening and closing, saving, exporting, filters), generated on the fly by the app itself. They can be turned off in Settings.
 - **Dark**, **light** or **automatic** theme (follows Windows).
 - Accent color with 10 presets or any custom color.
+- **Settings in tabs:** a fixed window with the categories on the left (Appearance, Catalog, Covers, Phone and tablet, Import, Data and updates), instead of one long scrolling list.
+
+### Phone and tablet
+- While Catalogames is open on your PC, you can use it from your **phone or tablet's browser**, with a screen made for touch. Nothing to install on the phone.
+- Turn it on in **Settings → Phone and tablet**: scan the QR code with the phone's camera or type the link. The phone needs to be on the **same Wi-Fi** as the PC. It's off by default and can be turned off any time.
+- On the phone: covers in **2 or 3 columns** with no gaps, the top bar (just the tabs) and the bottom bar have a glass effect and hide while you scroll down. The bottom bar slides sideways and holds the filters, **Add game**, **Create list** and **Settings**.
+- Tapping a game opens a full screen: the cover in the center with the banner behind it, the info below, the action buttons and **Back**.
+- Everything you change on the phone (games, scores, lists, profile) is saved on the PC and shows up there right away, and vice versa.
+- The link has a private key: only someone with the link (or the QR code) can open it. The first time, Windows may ask to allow Catalogames on private networks.
 
 ---
 
@@ -144,6 +153,8 @@ cargo run                      # opens the app in development mode
 | `src-tauri/src/main.rs` | The app in Rust: window, reading and writing to `dados\`, image downloads, SteamGridDB, updates |
 | `app/idiomas.js` | Interface translations: every Portuguese text with its English and Spanish version |
 | `src-tauri/src/ponte.js` | Bridge between the interface and Rust (creates `window.catalogame`) |
+| `src-tauri/src/acesso.rs` | Small local server for phone and tablet access (link, key and QR code) |
+| `src-tauri/src/ponte-web.js` | The same bridge for the phone's browser, talking to the PC over the Wi-Fi |
 | `src-tauri/tauri.conf.json` | Tauri configuration (name, version, icon) |
 | `build/instalador.nsi` | Installer script (NSIS). Installs over the old version, keeping the `dados` folder |
 | `build/fazer-instalador.sh` | Builds the app and the installer |
@@ -161,6 +172,12 @@ Catalogames is free and will stay that way. If it helped you and you'd like to g
 ---
 
 ## 📜 Versions
+
+### 2.2.0
+- **Phone and tablet access:** open Catalogames in the phone's browser through a link or QR code, with a touch layout (2 or 3 columns, glass bars that hide while scrolling, sliding bottom bar, full-screen game page). Changes sync with the PC on their own. Can be turned off in Settings.
+- **New Settings:** fixed window with tabs on the left for each category.
+- The tab highlight now has the same spacing on both sides.
+- Updates install silently in the same folder and reopen the app.
 
 ### 2.1.0
 - The top bar is now the window's title bar too, with minimize, maximize and close.

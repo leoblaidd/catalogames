@@ -599,9 +599,24 @@ body.ctrl #main .card,body.selecting #main .card{cursor:copy}
 
 /* configurações */
 .cfg{max-width:600px}
-.cfg-body{padding:6px 22px 18px}
+.modal.cfg{max-width:900px;width:100%;height:min(660px,calc(100vh - 60px));display:flex;flex-direction:column}
+.cfg-wrap{flex:1;min-height:0;display:grid;grid-template-columns:220px 1fr}
+.cfg-nav{display:flex;flex-direction:column;gap:3px;padding:14px 10px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--bg) 45%,transparent);overflow:auto}
+.cfg-nav button{display:flex;align-items:center;gap:0;text-align:left;border:0;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:600;padding:10px 12px;border-radius:9px;cursor:pointer;transition:background .15s,color .15s}
+.cfg-nav button .ico{width:17px;height:17px}
+.cfg-nav button:hover{background:var(--bg3);color:var(--txt)}
+.cfg-nav button.on{background:var(--accsolid);color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc)}
+.cfg-body section{display:none}
+.cfg-body section.vis{display:block}
+.cfg-body{padding:6px 26px 18px;overflow:auto;min-height:0}
+.cfg-desc{margin:0 0 10px;font-size:13px;color:var(--mut);line-height:1.5}
+.acesso{display:flex;gap:22px;align-items:flex-start;margin-top:16px;flex-wrap:wrap}
+.acesso .qr{flex:none;width:200px;height:200px;border-radius:14px;overflow:hidden;background:#fff;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.acesso .qr svg{width:100%;height:100%;display:block}
+.acesso-txt{flex:1;min-width:240px}
+.acesso-txt input{flex:1;min-width:200px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
 .cfg-body section{padding:16px 0;border-bottom:1px solid var(--line)}
-.cfg-body section:last-child{border-bottom:0}
+.cfg-body section.ult{border-bottom:0}
 .cfg-body h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .seg.two{grid-template-columns:repeat(2,1fr)}
@@ -653,6 +668,124 @@ body.selecting .toast{bottom:86px}
   .le-top{flex-direction:column;align-items:stretch}
   .le-top .switches{flex-wrap:wrap}
 }
+
+/* =====================================================================
+   CELULAR / TABLET (aberto pelo navegador, servido pelo app do PC)
+   ===================================================================== */
+.so-movel{display:none!important}
+.movel .so-pc{display:none!important}
+.movel .so-movel{display:revert!important}
+.movel .dkb.so-movel{display:flex!important}
+.movel .tools.so-movel{display:flex!important}
+.movel .tools.so-movel.hidden{display:none!important}
+.movel body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+/* barra de cima: só as abas, vidro, some ao rolar */
+.movel header.top{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  padding-top:env(safe-area-inset-top);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.movel .bar{display:flex;justify-content:center;padding:8px 10px}
+.movel .bar-l,.movel .bar-r{display:none}
+.movel .tabs{width:100%;max-width:440px}
+.movel .tabs button{flex:1;padding:9px 6px;font-size:13.5px;justify-content:center;display:flex;align-items:center}
+.movel body.esconde-barras header.top{transform:translateY(-105%)}
+/* barras de baixo (dock): coladas na base, vidro, deslizam pro lado */
+.movel .tools.dock,.movel .tools.mdock{position:fixed;left:0;right:0;bottom:0;transform:none;max-width:none;width:100%;border-radius:0;border:0;border-top:1px solid color-mix(in srgb,var(--txt) 10%,transparent);
+  background:color-mix(in srgb,var(--bg2) 66%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:6px;z-index:30;
+  display:flex;flex-wrap:nowrap;align-items:center;overflow-x:auto;overflow-y:visible;scrollbar-width:none;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.movel .tools.hidden{display:none!important}
+.movel .tools::-webkit-scrollbar{display:none}
+.movel body.esconde-barras .tools.dock,.movel body.esconde-barras .tools.mdock{transform:translateY(110%)}
+.movel .tools.dock .search,.movel .tools.mdock .search{flex:0 0 170px;min-width:150px;max-width:none}
+.movel .tools .search input{font-size:15px;padding-top:9px;padding-bottom:9px}
+.movel .tools .size{display:none!important}
+.movel .dkb{width:42px;height:42px}
+.movel .dkb svg{width:21px;height:21px}
+.movel .dkb.dk-add{background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}
+.movel .tools.dock:not(.dk-open) .dkb:hover::after{display:none}
+.movel .tools.mdock .btn{flex:none;height:42px;width:42px;padding:0;justify-content:center;font-size:0;border-radius:12px}
+.movel .tools.mdock .btn .ico{width:20px;height:20px;margin:0}
+.movel .tools.mdock .lv-actions{display:flex;gap:6px;margin-left:auto;flex:none}
+.movel .tools.mdock .search{flex:1 1 160px}
+/* gaveta das opções de filtro: abre pra cima, largura toda */
+.movel .dk-drawer{position:fixed;left:8px;right:8px;bottom:calc(68px + env(safe-area-inset-bottom));transform:none;width:auto;max-height:58vh;animation:none}
+.movel .dk-drawer,.movel .dk-drawer.c3{width:auto}
+.movel .dk-grid,.movel .dk-drawer.c3 .dk-grid{grid-template-columns:repeat(3,1fr)}
+/* o que não existe no celular */
+.movel #catExport,.movel .dkb[data-dk="export"],.movel #lvExport,.movel #pfExport,.movel .winctl,.movel #filtBtn,.movel .pf-hero .hint{display:none!important}
+.movel body.dock-on main,.movel main{padding:0 0 calc(86px + env(safe-area-inset-bottom))}
+.movel .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+/* catálogo: 2 ou 3 colunas, capas coladas */
+.movel .grid{grid-template-columns:repeat(var(--mcols,3),minmax(0,1fr));gap:0}
+.movel .card{border-radius:0;box-shadow:none}
+.movel .card:hover{transform:none}
+.movel .group{margin:0}
+.movel .group h2{padding:16px 14px 10px;margin:0;font-size:14px}
+.movel #main > .empty,.movel #main > div:not(.grid):not(.group){padding:0 16px}
+.movel .stackwrap .ghost{display:none}
+.movel .stackwrap::after{content:attr(data-n);position:absolute;top:6px;right:6px;z-index:3;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:rgba(10,12,18,.8);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.movel .stackwrap:not([data-n])::after{display:none}
+/* listas */
+.movel #listsMain{padding:14px 12px calc(90px + env(safe-area-inset-bottom))}
+.movel .lgrid{grid-template-columns:1fr;gap:12px}
+.movel .tgrid.lpage{grid-template-columns:repeat(var(--mcols,3),minmax(0,1fr));gap:10px}
+/* perfil: tudo centralizado */
+.movel #perfilMain{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.movel .pf-hero{height:180px}
+.movel .pf-wrap{padding:0 14px}
+.movel .pf-head{flex-direction:column;align-items:center;text-align:center;margin-top:-80px;gap:10px}
+.movel .pf-av{width:128px;height:128px}
+.movel .pf-name{padding-bottom:0;min-width:0}
+.movel .pf-name h1{font-size:26px}
+.movel .pf-nums{justify-content:center;gap:16px}
+.movel .pf-head .btn{display:none}
+.movel .top5{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-top:30px}
+.movel .top5 .crown .ico{width:22px;height:22px}
+.movel .crown{top:-28px}
+.movel .pf-sec > h2{justify-content:center;flex-wrap:wrap}
+/* janelas (modais) ocupam a tela toda */
+.movel .modal-bg{padding:0;align-items:stretch;backdrop-filter:none}
+.movel .modal-bg > .modal,.movel .modal-bg > form.modal{max-width:none!important;width:100%;min-height:100%;border-radius:0;border:0;box-shadow:none;height:auto;max-height:none}
+.movel #form .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+.movel .form-body,.movel #form .form-body{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}
+.movel #form .fields .f,.movel #form .fields .f.half{grid-column:span 2}
+.movel #form .fields .f:has(#fPlat),.movel #form .fields .f:has(#fStatus),.movel #form .fields .f:has(#fAno),.movel #form .fields .f:has(#fLanc){grid-column:span 1}
+.movel .form-body .drop{max-width:220px;margin:0 auto}
+.movel #form .fields .sec-t{grid-column:1/-1}
+.movel .modal-bg > .modal{overflow-x:hidden}
+.movel .hint kbd,.movel .drop .hint{display:none}
+.movel .seg{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.movel .seg.two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.movel .seg button small{display:none}
+/* dock: adicionar e configurações logo no começo, à mão */
+.movel .tools.dock .dkb[data-dk="add"]{order:-2}
+.movel .tools.dock .dkb[data-dk="cfg"]{order:-1}
+.movel .tools.dock .search{order:0}
+.movel .modal > footer{position:sticky;bottom:0;background:var(--bg2);padding-bottom:calc(14px + env(safe-area-inset-bottom));flex-wrap:wrap}
+/* configurações: abas em cima */
+.movel .modal.cfg{height:100%;min-height:100vh}
+.movel .cfg-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.movel .cfg-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+.movel .cfg-nav button{white-space:nowrap;flex:none}
+.movel .cfg-body{padding:6px 16px 18px}
+.movel .seg{grid-template-columns:1fr}
+/* tela do jogo: página inteira, capa no meio, banner atrás, infos embaixo */
+.movel #detailBg{background:var(--bg);overflow:auto;padding:0;align-items:stretch}
+.movel .modal.dt{max-height:none;min-height:100%;overflow:visible;border:0;border-radius:0;display:block;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.movel .dt-hero{position:absolute;inset:0 0 auto 0;height:min(62vh,520px)}
+.movel .dt-hero::after{height:75%;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg))}
+.movel .dt-x,.movel .dt-max{display:none!important}
+.movel .dt-back{display:flex;top:calc(12px + env(safe-area-inset-top));left:12px}
+.movel .modal.dt .detail{display:flex;flex-direction:column;align-items:center;margin:0;padding:calc(70px + env(safe-area-inset-top)) 18px 0;gap:22px;overflow:visible}
+.movel .modal.dt .dc{width:min(62vw,280px);box-shadow:0 22px 50px rgba(0,0,0,.55)}
+.movel .detail .dc::before,.movel .detail .dc::after{display:none}
+.movel .modal.dt .dt-info{padding-top:0;width:100%;max-width:560px;text-align:center}
+.movel .modal.dt .dt-info .meta,.movel .modal.dt .dt-info .review{text-align:left}
+.movel .modal.dt h1{font-size:25px}
+.movel .modal.dt .dplays{justify-content:center}
+.movel .modal.dt > footer{position:fixed;left:0;right:0;bottom:0;justify-content:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--bg2) 70%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid color-mix(in srgb,var(--txt) 10%,transparent)}
+.movel .modal.dt > footer .sp{display:none}
+.movel .modal.dt > footer .btn{flex:1 1 auto;justify-content:center;padding:10px 8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -718,11 +851,14 @@ body.selecting .toast{bottom:86px}
     <button class="btn sm fromsearch hidden" id="fromSearch" title="Cria uma lista nova com os jogos que estão aparecendo agora">📚 Criar lista com esses jogos</button>
     <span class="dk dk-sep"></span><button type="button" class="dk dkb" data-dk="plat"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg></button><button type="button" class="dk dkb" data-dk="gen"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg></button><button type="button" class="dk dkb" data-dk="status"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></svg></button><button type="button" class="dk dkb" data-dk="ano"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></button><button type="button" class="dk dkb" data-dk="nota"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg></button><button type="button" class="dk dkb" data-dk="sort"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4" /><path d="M17 20V4" /><path d="m3 8 4-4 4 4" /><path d="M7 4v16" /></svg></button><button type="button" class="dk dkb" data-dk="group"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z" /><path d="m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845" /></svg></button><span class="dk dk-sep"></span><button type="button" class="dk dkb" data-dk="fav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></svg></button><button type="button" class="dk dkb off" data-dk="pend"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14" /><path d="M5 2h14" /><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></button><button type="button" class="dk dkb" data-dk="export"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13" /><path d="m16 6-4-4-4 4" /><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /></svg></button><button type="button" class="dk dkb off" data-dk="lista"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5H3" /><path d="M11 12H3" /><path d="M16 19H3" /><path d="M18 9v6" /><path d="M21 12h-6" /></svg></button><button type="button" class="dk dkb off" data-dk="clear"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg></button><span class="dk dk-sep"></span>
     <label class="size" title="Tamanho das capas">▫<input type="range" id="cardSize" min="110" max="280" step="10">▣</label>
+    <span class="dk dk-sep so-movel"></span><button type="button" class="dk dkb so-movel" data-dk="cols" data-tip="Colunas"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" /></svg></button><button type="button" class="dk dkb so-movel dk-add" data-dk="add" data-tip="Adicionar jogo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg></button><button type="button" class="dk dkb so-movel" data-dk="cfg" data-tip="Configurações"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
     <div class="dk-drawer hidden" id="dkDrawer"></div>
   </div>
 
   <div class="tools hidden" id="toolsList">
     <div class="search"><svg><use href="#lupa"/></svg><input id="lq" type="search" placeholder="Buscar lista ou jogo dentro das listas…" autocomplete="off"></div>
+    <button type="button" class="btn primary so-movel" id="mNovaLista" title="Criar lista">＋ Criar lista</button>
+    <button type="button" class="btn so-movel m-cfg" title="Configurações">⋯</button>
   </div>
 
   <div class="tools hidden" id="toolsListView">
@@ -733,7 +869,13 @@ body.selecting .toast{bottom:86px}
       <button class="btn" id="lvExport" title="Gerar uma imagem PNG da lista">📤 Exportar</button>
       <button class="btn" id="lvEdit">✎ Editar lista</button>
       <button class="btn ghost danger" id="lvDel">🗑 Excluir</button>
+      <button type="button" class="btn so-movel m-cfg" title="Configurações">⋯</button>
     </div>
+  </div>
+
+  <div class="tools hidden so-movel" id="toolsPerfil">
+    <button type="button" class="btn" id="mPfEdit">✎ Editar perfil</button>
+    <button type="button" class="btn so-movel m-cfg" title="Configurações">⋯</button>
   </div>
 </header>
 <main id="main"></main>
@@ -752,40 +894,49 @@ body.selecting .toast{bottom:86px}
 <div class="modal-bg" id="cfgBg">
   <div class="modal cfg">
     <header><h2>Configurações</h2><button type="button" class="x" data-close>✕</button></header>
+    <div class="cfg-wrap">
+    <nav class="cfg-nav" id="cfgNav">
+      <button type="button" data-p="aparencia">🎨 Aparência</button>
+      <button type="button" data-p="catalogo">🎮 Catálogo</button>
+      <button type="button" data-p="capas" class="so-pc">🔍 Capas</button>
+      <button type="button" data-p="celular" class="so-pc">📱 Celular e tablet</button>
+      <button type="button" data-p="importar" class="so-pc">📄 Importar</button>
+      <button type="button" data-p="dados" class="so-pc">📂 Dados e atualizações</button>
+    </nav>
     <div class="cfg-body">
-      <section><h3>🌐 Idioma</h3>
+      <section data-p="aparencia"><h3>🌐 Idioma</h3>
         <div class="seg" id="cfgIdioma" translate="no">
           <button type="button" data-v="pt"><span class="ic sigla">PT</span><b>Português</b><small>Brasil</small></button>
           <button type="button" data-v="en"><span class="ic sigla">EN</span><b>English</b><small>United States</small></button>
           <button type="button" data-v="es"><span class="ic sigla">ES</span><b>Español</b><small>España / Latinoamérica</small></button>
         </div>
       </section>
-      <section><h3>Tema</h3>
+      <section data-p="aparencia"><h3>Tema</h3>
         <div class="seg" id="cfgTema">
           <button type="button" data-v="auto"><span class="ic">🖥️</span><b>Automático</b><small>segue o Windows</small></button>
           <button type="button" data-v="escuro"><span class="ic">🌙</span><b>Escuro</b><small>sempre escuro</small></button>
           <button type="button" data-v="claro"><span class="ic">☀️</span><b>Claro</b><small>sempre claro</small></button>
         </div>
       </section>
-      <section><h3>Sons</h3>
+      <section data-p="aparencia"><h3>Cor de destaque</h3><div class="swatches" id="cfgCores"></div></section>
+      <section data-p="aparencia" class="so-pc"><h3>Sons</h3>
         <label class="switch" style="display:inline-flex"><input type="checkbox" id="cfgSom"> Efeitos sonoros (trocar de aba, abrir e salvar, filtros…)</label>
       </section>
-      <section><h3>Filtros do catálogo</h3>
+      <section data-p="catalogo" class="so-pc"><h3>Filtros do catálogo</h3>
         <div class="seg two" id="cfgFiltros">
           <button type="button" data-v="barra"><span class="ic">☰</span><b>Barra no topo</b><small>filtros com os nomes escritos</small></button>
           <button type="button" data-v="dock"><span class="ic">⚓</span><b>Dock flutuante</b><small>ícones numa barra embaixo</small></button>
         </div>
       </section>
-      <section><h3>Cor de destaque</h3><div class="swatches" id="cfgCores"></div></section>
-      <section><h3>SteamGridDB <small style="text-transform:none;letter-spacing:0;font-weight:400">— capas da comunidade</small></h3>
+      <section data-p="capas" class="so-pc"><h3>SteamGridDB <small style="text-transform:none;letter-spacing:0;font-weight:400">— capas da comunidade</small></h3>
         <p style="margin:0 0 8px;font-size:13px;color:var(--mut)">Pra buscar capas direto no app, o SteamGridDB pede uma chave gratuita. <a href="https://www.steamgriddb.com/profile/preferences/api" target="_blank" rel="noopener">Pegar minha chave</a> (faça login, pode ser com a conta Steam).</p>
         <div class="cfg-row"><input id="cfgSgKey" type="password" placeholder="Cole aqui sua chave da API" autocomplete="off" style="flex:1;min-width:220px"><button type="button" class="btn sm ghost" id="cfgSgShow" title="Mostrar / esconder">👁</button></div>
       </section>
-      <section><h3>Gêneros</h3>
+      <section data-p="catalogo"><h3>Gêneros</h3>
         <div class="gen-edit" id="cfgGens"></div>
         <div class="cfg-row"><input id="cfgGenNew" placeholder="Novo gênero (Enter adiciona)" autocomplete="off" style="flex:1;min-width:200px"><button type="button" class="btn sm" id="cfgGenAdd">＋ Adicionar</button></div>
       </section>
-      <section><h3>Importar lista de jogos</h3>
+      <section data-p="importar" class="so-pc"><h3>Importar lista de jogos</h3>
         <p style="margin:0 0 6px;font-size:13px;color:var(--mut)">Um arquivo <b>.txt</b> ou <b>.md</b> com um jogo por linha, separando as informações com <code>&nbsp;-&nbsp;</code> (espaço, traço, espaço), nesta ordem: <b>nome</b> - <b>ano que jogou</b> - <b>ano do jogo</b> - <b>plataforma</b> - <b>nota</b>.</p>
         <div class="ex">Elden Ring - 2024 - 2022 - PC - 10
 Shinobi - 2025 - 2002 - PS2 - 8</div>
@@ -793,15 +944,23 @@ Shinobi - 2025 - 2002 - PS2 - 8</div>
         <div class="cfg-row"><button type="button" class="btn sm" id="cfgImpList">📄 Escolher arquivo .txt ou .md</button></div>
         <input type="file" id="impListIn" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
       </section>
-      <section><h3>Atualizações</h3>
+      <section data-p="importar" class="so-pc"><h3>Catalogame antigo</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:var(--mut)">Traz os jogos e as listas de uma pasta ou backup da versão antiga. Nada do que você já tem é apagado.</p>
+        <div class="cfg-row"><button type="button" class="btn sm" id="cfgImport">⬆ Trazer jogos do Catalogame antigo</button></div>
+      </section>
+      <section data-p="celular" class="so-pc"><h3>📱 Acesso pelo celular e tablet</h3>
+        <div id="acessoBox"></div>
+      </section>
+      <section data-p="dados" class="so-pc"><h3>Atualizações</h3>
         <div class="upd"><span>Versão instalada: <b id="updCur"></b></span><button type="button" class="btn sm" id="updCheck">🔄 Verificar atualização</button></div>
         <div class="upd-res" id="updRes"></div>
         <label class="switch" style="margin-top:12px;display:inline-flex"><input type="checkbox" id="updAuto"> Verificar sozinho quando abrir o app</label>
       </section>
-      <section><h3>Seus dados</h3>
+      <section data-p="dados" class="so-pc"><h3>Seus dados</h3>
         <p class="cfg-path" id="cfgPath"></p>
-        <div class="cfg-row"><button type="button" class="btn sm" id="cfgOpen">📂 Abrir a pasta dos dados</button><button type="button" class="btn sm" id="cfgImport">⬆ Trazer jogos do Catalogame antigo</button></div>
+        <div class="cfg-row"><button type="button" class="btn sm" id="cfgOpen">📂 Abrir a pasta dos dados</button></div>
       </section>
+    </div>
     </div>
     <footer><span class="ver" id="cfgVer"></span><span class="sp"></span><button type="button" class="btn primary" data-close>Pronto</button></footer>
   </div>
@@ -996,6 +1155,9 @@ Shinobi - 2025 - 2002 - PS2 - 8</div>
    ===================================================================== */
 
 const $ = s => document.querySelector(s);
+// aberto pelo navegador do celular/tablet (servido pelo app do PC)
+const MOVEL = !!window.__CG_MOVEL__;
+if (MOVEL) document.documentElement.classList.add('movel');
 
 /* =====================================================================
    IDIOMAS — o texto original da interface é em português.
@@ -1053,9 +1215,9 @@ function trTexto(txt){
 
 /* ---------- ícones (Lucide, licença ISC — lucide.dev) ----------
    Os emojis do texto viram esses ícones de contorno na hora de aparecer na tela. */
-const ICONES = {"x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />", "library": "<path d=\"m16 6 4 14\" /><path d=\"M12 6v14\" /><path d=\"M8 8v12\" /><path d=\"M4 4v16\" />", "share": "<path d=\"M12 2v13\" /><path d=\"m16 6-4-4-4 4\" /><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />", "repeat-2": "<path d=\"m2 9 3-3 3 3\" /><path d=\"M13 18H7a2 2 0 0 1-2-2V6\" /><path d=\"m22 15-3 3-3-3\" /><path d=\"M11 6h6a2 2 0 0 1 2 2v10\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /><path d=\"M11 12 5.12 2.2\" /><path d=\"m13 12 5.88-9.8\" /><path d=\"M8 7h8\" /><circle cx=\"12\" cy=\"17\" r=\"5\" /><path d=\"M12 18v-2h-.5\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /><path d=\"M5 21h14\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "hourglass": "<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />", "trash-2": "<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" />", "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />", "panel-top": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M3 9h18\" />", "panel-bottom": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M3 15h18\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "upload": "<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "download": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />", "move-vertical": "<path d=\"M12 2v20\" /><path d=\"m8 18 4 4 4-4\" /><path d=\"m8 6 4-4 4 4\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "star-off": "<path d=\"m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152\" /><path d=\"m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099\" /><path d=\"m2 2 20 20\" />", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "funnel": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\" />", "layers-2": "<path d=\"M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z\" /><path d=\"m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845\" />", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />", "list-plus": "<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />", "minus": "<path d=\"M5 12h14\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "maximize-2": "<path d=\"M15 3h6v6\" /><path d=\"m21 3-7 7\" /><path d=\"m3 21 7-7\" /><path d=\"M9 21H3v-6\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /><circle cx=\"12\" cy=\"8\" r=\"6\" />"};
+const ICONES = {"x": "<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />", "check": "<path d=\"M20 6 9 17l-5-5\" />", "plus": "<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />", "library": "<path d=\"m16 6 4 14\" /><path d=\"M12 6v14\" /><path d=\"M8 8v12\" /><path d=\"M4 4v16\" />", "share": "<path d=\"M12 2v13\" /><path d=\"m16 6-4-4-4 4\" /><path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\" />", "arrow-left": "<path d=\"m12 19-7-7 7-7\" /><path d=\"M19 12H5\" />", "star": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\" />", "pencil": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />", "repeat-2": "<path d=\"m2 9 3-3 3 3\" /><path d=\"M13 18H7a2 2 0 0 1-2-2V6\" /><path d=\"m22 15-3 3-3-3\" /><path d=\"M11 6h6a2 2 0 0 1 2 2v10\" />", "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />", "medal": "<path d=\"M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15\" /><path d=\"M11 12 5.12 2.2\" /><path d=\"m13 12 5.88-9.8\" /><path d=\"M8 7h8\" /><circle cx=\"12\" cy=\"17\" r=\"5\" /><path d=\"M12 18v-2h-.5\" />", "crown": "<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\" /><path d=\"M5 21h14\" />", "gamepad-2": "<line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\" /><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\" /><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\" /><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\" /><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\" />", "search": "<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />", "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\" /><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "hourglass": "<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />", "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />", "square": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" />", "file-text": "<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />", "image": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />", "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />", "calendar": "<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />", "party-popper": "<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />", "user": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />", "trash-2": "<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" /><path d=\"M2 12h20\" />", "monitor": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />", "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />", "panel-top": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M3 9h18\" />", "panel-bottom": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M3 15h18\" />", "eye": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />", "refresh-cw": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />", "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\" />", "upload": "<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />", "download": "<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />", "move-vertical": "<path d=\"M12 2v20\" /><path d=\"m8 18 4 4 4-4\" /><path d=\"m8 6 4-4 4 4\" />", "link": "<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\" /><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\" />", "star-off": "<path d=\"m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152\" /><path d=\"m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099\" /><path d=\"m2 2 20 20\" />", "folder": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\" />", "funnel": "<path d=\"M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z\" />", "layers-2": "<path d=\"M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z\" /><path d=\"m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845\" />", "arrow-up-down": "<path d=\"m21 16-4 4-4-4\" /><path d=\"M17 20V4\" /><path d=\"m3 8 4-4 4 4\" /><path d=\"M7 4v16\" />", "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />", "list-plus": "<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />", "minus": "<path d=\"M5 12h14\" />", "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "maximize-2": "<path d=\"M15 3h6v6\" /><path d=\"m21 3-7 7\" /><path d=\"m3 21 7-7\" /><path d=\"M9 21H3v-6\" />", "award": "<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\" /><circle cx=\"12\" cy=\"8\" r=\"6\" />", "palette": "<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\" /><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\" /><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />", "smartphone": "<rect x=\"6\" y=\"2\" width=\"12\" height=\"20\" rx=\"2\" ry=\"2\" /><path d=\"M12 18h.01\" />", "columns-2": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M12 3v18\" />", "columns-3": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" /><path d=\"M9 3v18\" /><path d=\"M15 3v18\" />", "wifi": "<path d=\"M12 20h.01\" /><path d=\"M2 8.82a15 15 0 0 1 20 0\" /><path d=\"M5 12.859a10 10 0 0 1 14 0\" /><path d=\"M8.5 16.429a5 5 0 0 1 7 0\" />", "qr-code": "<rect width=\"5\" height=\"5\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"16\" y=\"3\" rx=\"1\" /><rect width=\"5\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" /><path d=\"M21 16h-3a2 2 0 0 0-2 2v3\" /><path d=\"M21 21v.01\" /><path d=\"M12 7v3a2 2 0 0 1-2 2H7\" /><path d=\"M3 12h.01\" /><path d=\"M12 3h.01\" /><path d=\"M12 16v.01\" /><path d=\"M16 12h1\" /><path d=\"M21 12v.01\" /><path d=\"M12 21v-1\" />", "power": "<path d=\"M12 2v10\" /><path d=\"M18.4 6.6a9 9 0 1 1-12.77.04\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />", "chevron-down": "<path d=\"m6 9 6 6 6-6\" />", "sliders-horizontal": "<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />"};
 const ico = (n, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n] || ''}</svg>`;
-const EMOJI_ICO = {"✕": "x", "✓": "check", "＋": "plus", "📚": "library", "📤": "share", "★": "star", "✎": "pencil", "🔁": "repeat-2", "⋯": "settings", "🏅": "medal", "👑": "crown", "🎮": "gamepad-2", "🔍": "search", "🏷️": "tag", "🏷": "tag", "⏳": "hourglass", "▫": "layout-grid", "▣": "square", "📄": "file-text", "🖼️": "image", "🖼": "image", "⚠️": "triangle-alert", "⚠": "triangle-alert", "📅": "calendar", "🎉": "party-popper", "👤": "user", "🗑️": "trash-2", "🗑": "trash-2", "🌐": "globe", "🖥️": "monitor", "🖥": "monitor", "🌙": "moon", "☀️": "sun", "☀": "sun", "☰": "panel-top", "⚓": "panel-bottom", "👁️": "eye", "👁": "eye", "🔄": "refresh-cw", "📂": "folder-open", "⬆️": "upload", "⬆": "upload", "⬇️": "download", "⬇": "download", "↕️": "move-vertical", "↕": "move-vertical", "📥": "download", "⭐": "star", "🔗": "link", "☆": "star-off", "📁": "folder", "←": "arrow-left"};
+const EMOJI_ICO = {"✕": "x", "✓": "check", "＋": "plus", "📚": "library", "📤": "share", "★": "star", "✎": "pencil", "🔁": "repeat-2", "⋯": "settings", "🏅": "medal", "👑": "crown", "🎮": "gamepad-2", "🔍": "search", "🏷️": "tag", "🏷": "tag", "⏳": "hourglass", "▫": "layout-grid", "▣": "square", "📄": "file-text", "🖼️": "image", "🖼": "image", "⚠️": "triangle-alert", "⚠": "triangle-alert", "📅": "calendar", "🎉": "party-popper", "👤": "user", "🗑️": "trash-2", "🗑": "trash-2", "🌐": "globe", "🖥️": "monitor", "🖥": "monitor", "🌙": "moon", "☀️": "sun", "☀": "sun", "☰": "panel-top", "⚓": "panel-bottom", "👁️": "eye", "👁": "eye", "🔄": "refresh-cw", "📂": "folder-open", "⬆️": "upload", "⬆": "upload", "⬇️": "download", "⬇": "download", "↕️": "move-vertical", "↕": "move-vertical", "📥": "download", "⭐": "star", "🔗": "link", "☆": "star-off", "📁": "folder", "←": "arrow-left", "📱": "smartphone", "🎨": "palette"};
 const EMOJI_RE = new RegExp('(' + Object.keys(EMOJI_ICO).sort((a, b) => b.length - a.length).map(e => e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\uFE0F?');
 const EMOJI_RE_G = new RegExp(EMOJI_RE.source, 'g');
 const icoExtras = new WeakMap();
@@ -1542,8 +1704,8 @@ async function boot(){
   if (!Array.isArray(CFG.generos)) { CFG.generos = sortGens([...(GEN_DEF_IDIOMA[LANG] || GEN_DEF), ...games.flatMap(g => g.generos || [])]); saveConfig(); }
   if (!data && !falhou) { try { await persist(); } catch {} }   // cria a biblioteca.json vazia
   startApp();
-  if (CFG.autoUpdate !== false) setTimeout(() => checkUpdate(true).catch(() => {}), 4000);
-  if (info.fallback) showMsg('Aviso sobre onde os dados ficam',
+  if (CFG.autoUpdate !== false && !MOVEL) setTimeout(() => checkUpdate(true).catch(() => {}), 4000);
+  if (info.fallback && !MOVEL) showMsg('Aviso sobre onde os dados ficam',
     `<p>A pasta onde o Catalogames foi instalado não permite gravar arquivos (isso acontece em <b>Arquivos de Programas</b>).</p>
      <p>Por isso seus jogos estão sendo salvos em:<br><code>${esc(DADOS)}</code></p>
      <p>Se quiser tudo junto na pasta do app, reinstale escolhendo outra pasta, por exemplo <code>D:\\Jogos\\Catalogames</code>.</p>`);
@@ -1554,7 +1716,7 @@ async function boot(){
 function moveTabInd(){
   const b = $('#tabs button.on'), ind = $('#tabInd'); if (!b) return;
   ind.style.width = b.offsetWidth + 'px';
-  ind.style.transform = `translateX(${b.offsetLeft - 3}px)`;
+  ind.style.transform = `translateX(${b.offsetLeft}px)`;
   if ($('#tabs').classList.contains('noanim')) requestAnimationFrame(() => requestAnimationFrame(() => $('#tabs').classList.remove('noanim')));
 }
 addEventListener('resize', () => { $('#tabs').classList.add('noanim'); moveTabInd(); });
@@ -1609,7 +1771,7 @@ const SOM = (() => {
     limpar:   (c, t) => { sopro(c, t, 0.2, 1100, 260, 0.16); tom(c, t, 392, 0.2, { vol: 0.3, f2: 175 }); },
   };
   return nome => {
-    if (CFG.sons === false || !SONS[nome]) return;
+    if (MOVEL || CFG.sons === false || !SONS[nome]) return;
     const agora = performance.now(), p = PRI[nome] || 1;
     // um som "maior" (salvar/exportar) cobre os menores que vierem logo depois
     if (agora - ult.t < 260 && (ult.p > p || (ult.nome === nome && agora - ult.t < 60))) return;
@@ -1656,7 +1818,9 @@ const SOM = (() => {
 
 let appIniciado = false;
 function startApp(){
-  if (!api.getConfig().idioma) saveConfig(); // guarda o idioma detectado
+  if (!api.getConfig().idioma && !MOVEL) saveConfig(); // guarda o idioma detectado
+  if (api.aoMudarDados) api.aoMudarDados(recarregarDados);
+  if (api.aoMudarConfig) api.aoMudarConfig(p => { if (p && Array.isArray(p.generos)) { CFG.generos = p.generos; if ($('#cfgBg').classList.contains('open')) renderCfgGens(); } });
   applyFiltMode();
   setTab(view.tab);
   appIniciado = true;
@@ -1671,6 +1835,8 @@ function setTab(t){
   $('#listsMain').classList.toggle('hidden', !lst);
   $('#perfilMain').classList.toggle('hidden', !pf);
   if (!lst) { $('#toolsList').classList.add('hidden'); $('#toolsListView').classList.add('hidden'); }
+  $('#toolsPerfil').classList.toggle('hidden', !pf || !MOVEL);
+  document.body.classList.remove('esconde-barras');
   openListId = null;
   $('#tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
   moveTabInd();
@@ -2199,7 +2365,7 @@ function cardHTML(g, plays){
   const outras = plays.slice(1, 3), resto = plays.length - 3;
   const ghosts = outras.map((p, i) => ({ p, k: i + 1 })).reverse()
     .map(({ p, k }) => `<div class="ghost" data-id="${p.id}" style="--k:${k}" title="${p.ano ?? ''}">${placeholder(p.titulo)}<span class="gy">${p.ano ?? '—'}</span>${k === outras.length && resto > 0 ? `<span class="gmais" title="${T('jogado {0} vezes', plays.length)}">+${resto}</span>` : ''}</div>`).join('');
-  return `<div class="stackwrap">${ghosts}${card}</div>`;
+  return `<div class="stackwrap" data-n="${plays.length}×">${ghosts}${card}</div>`;
 }
 /* fora do "agrupar por ano que terminei", jogadas do mesmo jogo viram uma pilha só */
 function clusterize(list){
@@ -2282,7 +2448,8 @@ const DK = {
 let dkAberto = null;
 const tools0 = { pai: null, prox: null };
 function applyFiltMode(){
-  const t = $('#toolsCat'), dock = CFG.filtros === 'dock';
+  const t = $('#toolsCat'), dock = MOVEL || CFG.filtros === 'dock';
+  if (MOVEL) ['#toolsList', '#toolsListView', '#toolsPerfil'].forEach(s => { const e = $(s); if (e.parentNode !== document.body) document.body.appendChild(e); e.classList.add('mdock'); });
   if (!tools0.pai) { tools0.pai = t.parentNode; tools0.prox = t.nextSibling; }
   // fora do cabeçalho (que tem desfoque e prenderia a barra no topo)
   if (dock && t.parentNode !== document.body) document.body.appendChild(t);
@@ -2342,7 +2509,8 @@ $('#toolsCat').addEventListener('click', e => {
   const k = b.dataset.dk;
   if (DK[k]) return dkAberto === k ? fecharDk() : abrirDk(k);
   fecharDk();
-  ({ fav: () => $('#tFav').click(), pend: () => $('#tPend').click(), export: () => $('#catExport').click(), lista: () => $('#fromSearch').click(), clear: () => clearFilters() })[k]?.();
+  ({ fav: () => $('#tFav').click(), pend: () => $('#tPend').click(), export: () => $('#catExport').click(), lista: () => $('#fromSearch').click(), clear: () => clearFilters(),
+     add: () => openForm(), cfg: () => openCfg(), cols: () => { CFG.colunas = (CFG.colunas || 3) === 3 ? 2 : 3; saveConfig(); aplicarColunas(); } })[k]?.();
 });
 document.addEventListener('mousedown', e => { if (dkAberto && !e.target.closest('#toolsCat')) fecharDk(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && dkAberto) { e.stopImmediatePropagation(); fecharDk(); } }, true);
@@ -2350,6 +2518,29 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && dkAberto) 
 /* som ao escolher uma opção nos filtros (barra ou dock) */
 $('#toolsCat').addEventListener('change', e => { if (e.target.matches('select')) SOM('filtro'); });
 $('#toolsCat').addEventListener('click', e => { if (e.target.closest('.toggle, .dkb[data-dk="fav"], .dkb[data-dk="pend"]')) SOM('filtro'); });
+
+/* ---------- celular/tablet ---------- */
+function aplicarColunas(){
+  const n = CFG.colunas === 2 ? 2 : 3;
+  document.documentElement.style.setProperty('--mcols', n);
+  const b = document.querySelector('.dkb[data-dk="cols"]');
+  if (b) { b.innerHTML = ico(n === 3 ? 'columns-3' : 'columns-2'); b.dataset.tip = T(n === 3 ? '3 colunas' : '2 colunas'); }
+}
+if (MOVEL) {
+  $('#q').setAttribute('placeholder', 'Buscar jogo…');
+  aplicarColunas();
+  document.addEventListener('click', e => { if (e.target.closest('.m-cfg')) openCfg(); });
+  $('#mNovaLista').onclick = () => $('#addBtn').click();
+  $('#mPfEdit').onclick = () => $('#pfEdit') ? $('#pfEdit').click() : null;
+  // barra de cima e dock somem ao rolar pra baixo e voltam ao rolar pra cima
+  let ultY = 0;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - ultY;
+    if (Math.abs(d) < 6) return;
+    document.body.classList.toggle('esconde-barras', d > 0 && y > 80 && !dkAberto);
+    ultY = y;
+  }, { passive: true });
+}
 
 /* ocultar / mostrar busca e filtros */
 function renderFiltBtn(){
@@ -2386,7 +2577,7 @@ function selectedGames(){
 /* ---------------- detalhes do jogo ---------------- */
 /* capa da tela do jogo: inclina como um card de verdade e ganha um reflexo de luz */
 function cartaTilt(el){
-  if (!el || el._tilt) return; el._tilt = true;
+  if (MOVEL || !el || el._tilt) return; el._tilt = true;
   let raf = 0;
   el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -2446,7 +2637,7 @@ function openDetail(id, manterModo){
   openModal('#detailBg');
   setDetFull(detFull);
   $('#dMax').onclick = () => { setDetFull(true); SOM('aba'); };
-  $('#dBack').onclick = () => { setDetFull(false); SOM('aba'); };
+  $('#dBack').onclick = () => { if (MOVEL) return closeModals(); setDetFull(false); SOM('aba'); };
   coverURL(g).then(u => { if (u) $('#dCover').innerHTML = `<img src="${esc(u)}" alt="">`; });
   cartaTilt($('#dCover'));
   // banner: o hero do jogo; se não tiver, a própria capa desfocada
@@ -3054,6 +3245,7 @@ function closeModals(force){
   if (!$('#msgBg').classList.contains('open')) document.body.style.overflow = '';
   gp.reset(); lp.reset();
   if (volta && games.some(x => x.id === volta)) openDetail(volta, true);
+  if (recargaPendente && !anyModalOpen()) setTimeout(recarregarDados, 60);
   return true;
 }
 const anyModalOpen = () => !!document.querySelector('.modal-bg.open');
@@ -3103,7 +3295,61 @@ async function delGenre(t){
   renderCfgGens();
   toast(tirarDosJogos ? T('Gênero “{0}” excluído de {1}', t, plural(usados.length, 'jogo')) : T('Gênero “{0}” excluído', t));
 }
-function openCfg(){ renderCfg(); renderCfgGens(); renderUpd(); openModal('#cfgBg'); }
+/* ---------- acesso pelo celular/tablet (só no PC) ---------- */
+async function renderAcesso(){
+  const box = $('#acessoBox'); if (!box || MOVEL || !api.acessoInfo) return;
+  const on = !!CFG.acessoCelular;
+  let info = { ativo: false };
+  if (on) { try { info = await api.acessoInfo(); } catch {} }
+  box.innerHTML = `<p class="cfg-desc">Abra o Catalogames no navegador do celular ou do tablet, com uma tela feita pra eles. O aparelho precisa estar no mesmo Wi-Fi que este PC, e o Catalogames precisa estar aberto aqui.</p>
+    <label class="switch" style="display:inline-flex"><input type="checkbox" id="acessoOn"${on ? ' checked' : ''}> Permitir acesso pelo celular e tablet</label>
+    ${!on ? '' : info.ativo ? `<div class="acesso">
+      <div class="qr" translate="no">${info.qr}</div>
+      <div class="acesso-txt">
+        <p>Aponte a câmera do celular pro código ou digite o link no navegador:</p>
+        <div class="cfg-row"><input readonly id="acessoUrl" value="${esc(info.url)}" translate="no"><button type="button" class="btn sm" id="acessoCopiar">🔗 Copiar</button></div>
+        <p class="cfg-desc">Se o Windows perguntar, permita o Catalogames nas redes privadas. O que você mudar pelo celular aparece aqui na hora.</p>
+        <p class="cfg-desc">O link tem uma chave só sua: não compartilhe.</p>
+      </div></div>` : `<p class="cfg-desc" style="color:var(--warn)">Não consegui abrir o acesso nesse PC (a porta pode estar em uso). Desligue e ligue de novo.</p>`}`;
+  $('#acessoOn').onchange = async e => {
+    CFG.acessoCelular = e.target.checked; clearTimeout(cfgT);
+    try { await api.setConfig(CFG); } catch {}
+    renderAcesso();
+  };
+  const cp = $('#acessoCopiar');
+  if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText($('#acessoUrl').value); } catch { $('#acessoUrl').select(); document.execCommand('copy'); } toast(T('✓ Link copiado')); };
+}
+
+/* o celular (ou o PC) gravou alguma coisa: recarrega os dados e redesenha a tela.
+   Se tiver uma janela aberta (editando algo), espera ela fechar. */
+let recargaPendente = false;
+async function recarregarDados(){
+  if (anyModalOpen()) { recargaPendente = true; return; }
+  recargaPendente = false;
+  try {
+    loadData(await api.load()); clearUrlCache();
+    const t = view.tab, lista = openListId, y = scrollY; appIniciado = false; setTab(t); appIniciado = true;
+    if (lista && lists.some(l => l.id === lista)) openListPage(lista);
+    scrollTo(0, y);
+  } catch (e) { console.warn(e); }
+}
+
+let cfgPag = 'aparencia';
+function cfgPagina(pg){
+  const pc = !MOVEL;
+  const ok = [...document.querySelectorAll('#cfgNav button')].filter(b => pc || !b.classList.contains('so-pc')).map(b => b.dataset.p);
+  if (!ok.includes(pg)) pg = ok[0];
+  cfgPag = pg;
+  $('#cfgNav').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === pg));
+  const secs = [...document.querySelectorAll('.cfg-body section')];
+  secs.forEach(x => x.classList.remove('vis', 'ult'));
+  const vis = secs.filter(x => x.dataset.p === pg && (pc || !x.classList.contains('so-pc')));
+  vis.forEach(x => x.classList.add('vis')); if (vis.length) vis.at(-1).classList.add('ult');
+  $('.cfg-body').scrollTop = 0;
+  if (pg === 'celular') renderAcesso();
+}
+$('#cfgNav').addEventListener('click', e => { const b = e.target.closest('button[data-p]'); if (b) cfgPagina(b.dataset.p); });
+function openCfg(){ renderCfg(); renderCfgGens(); renderUpd(); cfgPagina(cfgPag); openModal('#cfgBg'); }
 
 /* ---------------- atualizações (GitHub) ---------------- */
 const UPD = { info: null, baixando: false };
@@ -3158,7 +3404,7 @@ async function installUpdate(){
   UPD.baixando = true; renderUpd();
   $('#updMsg').textContent = 'Baixando o instalador…';
   const r = await api.updateInstall();
-  if (r && r.ok) { $('#updMsg').textContent = 'Pronto! Abrindo o instalador. O Catalogames vai fechar pra atualizar.'; return; }
+  if (r && r.ok) { $('#updMsg').textContent = 'Instalando a atualização… O Catalogames vai fechar e abrir de novo sozinho.'; return; }
   UPD.baixando = false; renderUpd();
   $('#updMsg').textContent = '⚠ ' + ((r && r.erro) || 'Não consegui baixar.');
 }

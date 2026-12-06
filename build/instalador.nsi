@@ -176,6 +176,10 @@ Section "Catalogames" SecMain
   ${GetSize} "$INSTDIR" "/S=0K" $0 $1 $2
   IntFmt $0 "0x%08X" $0
   WriteRegDWORD HKCU "${UNINST_KEY}" "EstimatedSize" "$0"
+
+  ; atualização feita pelo próprio app (modo silencioso, mesma pasta): abre o app de novo no fim
+  IfSilent 0 +2
+    Exec '"$INSTDIR\${EXE}"'
 SectionEnd
 
 Section "Uninstall"

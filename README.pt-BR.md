@@ -11,7 +11,7 @@
 
 **Autor:** [@leoblaidd](https://github.com/leoblaidd)
 
-O Catalogames é um app leve para Windows (instalador de ~1,4 MB, feito com Tauri) que organiza os jogos que você já zerou, jogou ou quer jogar. Ele funciona como uma estante de capas: você cadastra cada jogo com nota, plataforma e ano, e monta listas e rankings com eles. Tudo fica salvo numa pasta do seu PC, sem conta, sem nuvem e sem internet obrigatória.
+O Catalogames é um app leve para Windows (instalador de ~1,6 MB, feito com Tauri) que organiza os jogos que você já zerou, jogou ou quer jogar. Ele funciona como uma estante de capas: você cadastra cada jogo com nota, plataforma e ano, e monta listas e rankings com eles. Tudo fica salvo numa pasta do seu PC, sem conta, sem nuvem e sem internet obrigatória.
 
 ![Catálogo com o dock flutuante](screenshots/catalogo.jpg)
 
@@ -60,7 +60,7 @@ O app tem três abas no centro do topo: **🎮 Catálogo**, **📚 Listas** e **
 - Sempre com prévia antes, e você escolhe onde salvar.
 
 ### Atualizações
-- Em Configurações, o botão **Verificar atualização** procura uma versão nova nas Releases deste repositório. Ele baixa o instalador e abre sozinho. Também dá pra deixar ele verificar toda vez que o app abre.
+- Em Configurações, o botão **Verificar atualização** procura uma versão nova nas Releases deste repositório. Ele baixa a versão nova e instala sozinho, na mesma pasta onde o app já está, e abre o Catalogames de novo. Também dá pra deixar ele verificar toda vez que o app abre.
 
 ### Listas e rankings
 
@@ -90,6 +90,15 @@ O app tem três abas no centro do topo: **🎮 Catálogo**, **📚 Listas** e **
 - **Efeitos sonoros** suaves e graves (trocar de aba, abrir e fechar, salvar, exportar, filtros), criados na hora pelo próprio app. Dá pra desligar nas Configurações.
 - Tema **escuro**, **claro** ou **automático** (segue o Windows).
 - Cor de destaque com 10 opções prontas ou qualquer cor personalizada.
+- **Configurações em abas:** uma janela fixa com as categorias à esquerda (Aparência, Catálogo, Capas, Celular e tablet, Importar, Dados e atualizações), em vez de uma lista comprida com rolagem.
+
+### Celular e tablet
+- Com o Catalogames aberto no PC, dá pra usar ele pelo **navegador do celular ou do tablet**, com uma tela feita pro toque. Não precisa instalar nada no celular.
+- Ative em **Configurações → Celular e tablet**: aponte a câmera do celular pro QR code ou digite o link. O celular precisa estar no **mesmo Wi-Fi** do PC. Vem desligado e pode ser desligado quando quiser.
+- No celular: capas em **2 ou 3 colunas** sem espaço entre elas, a barra de cima (só com as abas) e a de baixo têm efeito vidro e somem enquanto você rola pra baixo. A barra de baixo desliza pro lado e tem os filtros, **Adicionar jogo**, **Criar lista** e **Configurações**.
+- Tocar num jogo abre uma tela cheia: a capa no centro com o banner por trás, as informações embaixo, os botões e o **Voltar**.
+- Tudo o que você muda no celular (jogos, notas, listas, perfil) é salvo no PC e aparece lá na hora, e vice-versa.
+- O link tem uma chave só sua: só quem tem o link (ou o QR code) consegue abrir. Na primeira vez, o Windows pode pedir pra liberar o Catalogames nas redes privadas.
 
 ---
 
@@ -142,6 +151,8 @@ O `fazer-instalador.sh` compila pra `x86_64-pc-windows-gnu` (precisa do `mingw-w
 | `src-tauri/src/main.rs` | O app em Rust: janela, leitura e gravação em `dados\`, downloads de imagens, SteamGridDB, atualizações |
 | `app/idiomas.js` | Traduções da interface: cada texto em português com a versão em inglês e espanhol |
 | `src-tauri/src/ponte.js` | Ponte entre a interface e o Rust (cria o `window.catalogame`) |
+| `src-tauri/src/acesso.rs` | Servidorzinho local do acesso pelo celular e tablet (link, chave e QR code) |
+| `src-tauri/src/ponte-web.js` | A mesma ponte pro navegador do celular, conversando com o PC pelo Wi-Fi |
 | `src-tauri/tauri.conf.json` | Configuração do Tauri (nome, versão, ícone) |
 | `build/instalador.nsi` | Script do instalador (NSIS). Instala por cima mantendo a pasta `dados` |
 | `build/fazer-instalador.sh` | Compila o app e o instalador |
@@ -159,6 +170,12 @@ O Catalogames é gratuito e vai continuar sendo. Se ele te ajudou e você quiser
 ---
 
 ## 📜 Versões
+
+### 2.2.0
+- **Acesso pelo celular e tablet:** abra o Catalogames no navegador do celular por um link ou QR code, com uma tela pro toque (2 ou 3 colunas, barras com efeito vidro que somem ao rolar, barra de baixo deslizante, tela cheia do jogo). As mudanças sincronizam com o PC sozinhas. Dá pra desligar nas Configurações.
+- **Configurações novas:** janela fixa com abas à esquerda pra cada categoria.
+- O destaque da aba agora tem o mesmo espaço dos dois lados.
+- As atualizações instalam sozinhas, na mesma pasta, e abrem o app de novo.
 
 ### 2.1.0
 - A barra de cima virou também a barra da janela, com minimizar, maximizar e fechar.
